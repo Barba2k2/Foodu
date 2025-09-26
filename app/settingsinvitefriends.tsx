@@ -1,0 +1,54 @@
+import InviteFriendCard from '@/components/InviteFriendCard';
+import React from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView } from 'react-native-virtualized-view';
+import Header from '../components/Header';
+import { COLORS } from '../constants';
+import { friends } from '../data';
+import { useTheme } from '../theme/ThemeProvider';
+
+// Settings Invite friend screen
+const SettingsInviteFriends = () => {
+    const { colors } = useTheme();
+
+    return (
+        <SafeAreaView style={[styles.area, { backgroundColor: colors.background }]}>
+            <View style={[styles.container, { backgroundColor: colors.background }]}>
+                <Header title="Invite Friends" />
+                <ScrollView
+                    style={styles.scrollView}
+                    showsVerticalScrollIndicator={false}>
+                    <FlatList
+                        data={friends}
+                        keyExtractor={item => item.id}
+                        renderItem={({ item }) => (
+                            <InviteFriendCard
+                                name={item.name}
+                                phoneNumber={item.phoneNumber}
+                                avatar={item.avatar}
+                            />
+                        )}
+                    />
+                </ScrollView>
+            </View>
+        </SafeAreaView>
+    )
+};
+
+const styles = StyleSheet.create({
+    area: {
+        flex: 1,
+        backgroundColor: COLORS.white
+    },
+    container: {
+        flex: 1,
+        backgroundColor: COLORS.white,
+        padding: 16,
+    },
+    scrollView: {
+        paddingVertical: 22
+    }
+})
+
+export default SettingsInviteFriends
